@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- group.html — страница «Группа» -->
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Группа — Личный сайт студента</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <a id="logo" href="index.html" title="На главную">ИП</a>
+  <h1>Группа ПИЖ-б-о-26-2</h1>
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Открыть или закрыть меню">
+  <label for="nav-toggle" class="burger"><span class="burger-icon" aria-hidden="true"></span>Меню</label>
+  <nav aria-label="Навигация по сайту">
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="about.html">Обо мне</a></li>
+      <li><a href="friends.html">Друзья</a></li>
+      <li><a href="hobbies.html">Увлечения</a></li>
+      <li><a href="group.html" aria-current="page">Группа</a></li>
+      <li><a href="sps.html">СПС</a></li>
+    </ul>
+  </nav>
+</header>
+
+<aside class="side-left" aria-label="Содержание страницы">
+  <h2>На странице</h2>
+  <ul>
+    <li><a href="#about-group">О группе</a></li>
+    <li><a href="#students">Список студентов</a></li>
+  </ul>
+</aside>
+
+<main>
+  <section id="about-group">
+    <h2>О группе</h2>
+    <figure>
+      <img class="hero" src="images/group.svg" alt="Фото студентов группы ПИЖ-б-о-26-2" width="700" height="220">
+      <figcaption>Фото группы (пока фото нет)</figcaption>
+    </figure>
+    <p>Наша группа — <strong>ПИЖ-б-о-26-2</strong>. Мы учимся на первом курсе и осваиваем основы веб-разработки. Группа хорошая, дружная, мы помогаем друг другу с заданиями и вместе готовимся к защитам лабораторных работ.</p>
+    <h3>Основные сведения</h3>
+    <dl class="facts">
+      <dt>Куратор:</dt>
+      <dd>Потапов Иван</dd>
+      <dt>Староста:</dt>
+      <dd>Тоторкулова Айхан</dd>
+      <dt>Расписание:</dt>
+      <dd>Понедельник — лабораторная работа,<br>раз в 2 недели</dd>
+    </dl>
+  </section>
+
+  <section id="students">
+    <h2>Список студентов</h2>
+    <!-- Таблица: на телефоне строки становятся карточками (см. .responsive в style.css) -->
+    <table class="responsive">
+      <caption>Студенты группы ПИЖ-б-о-26-2</caption>
+      <thead><tr><th scope="col">№</th><th scope="col">Студент</th><th scope="col">Роль</th></tr></thead>
+      <tbody>
+        <tr><td data-label="№">1</td><td data-label="Студент">Попков Иван</td><td data-label="Роль">Студент</td></tr>
+        <tr><td data-label="№">2</td><td data-label="Студент">Магомадов Юсуп</td><td data-label="Роль">Студент</td></tr>
+        <tr><td data-label="№">3</td><td data-label="Студент">Павлючков Максим</td><td data-label="Роль">Студент</td></tr>
+        <tr><td data-label="№">4</td><td data-label="Студент">Тоторкулова Айхан</td><td data-label="Роль">Староста</td></tr>
+        <tr><td data-label="№">5</td><td data-label="Студент">Мовзалевская Валентина</td><td data-label="Роль">Студент</td></tr>
+        <tr><td data-label="№">6</td><td data-label="Студент">Мирзаханян Артем</td><td data-label="Роль">Студент</td></tr>
+        <tr><td data-label="№">7</td><td data-label="Студент">Захаров Павел</td><td data-label="Роль">Студент</td></tr>
+        <tr><td data-label="№">8</td><td data-label="Студент">Сафонов Ярослав</td><td data-label="Роль">Студент</td></tr>
+        <tr><td data-label="№">9</td><td data-label="Студент">Игнатова Анастасия</td><td data-label="Роль">Студент</td></tr>
+        <tr><td data-label="№">10</td><td data-label="Студент">Путятин Игорь</td><td data-label="Роль">Студент</td></tr>
+        <tr><td colspan="3">И многие другие</td></tr>
+      </tbody>
+    </table>
+    <p><a href="#top">Вернуться к началу</a></p>
+  </section>
+</main>
+
+<aside class="side-right">
+  <h2>Полезно знать</h2>
+  <p>Работы принимаются на защите <em class="important">в порядке очереди</em>.</p>
+  <p><a href="index.html">Вернуться на главную</a></p>
+</aside>
+
+<footer><p>&copy; 2026 Иван Попков, группа ПИЖ-б-о-26-2</p></footer>
+</body>
+</html>
