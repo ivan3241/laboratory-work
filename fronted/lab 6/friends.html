@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!-- friends.html — Лабораторная работа №6: формы и таблицы -->
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Друзья — Личный сайт студента</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <a id="logo" href="index.html" title="На главную">ИП</a>
+  <h1>Мои друзья</h1>
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Открыть или закрыть меню">
+  <label for="nav-toggle" class="burger"><span class="burger-icon" aria-hidden="true"></span>Меню</label>
+  <nav aria-label="Навигация по сайту">
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="about.html">Обо мне</a></li>
+      <li><a href="friends.html" aria-current="page">Друзья</a></li>
+      <li><a href="hobbies.html">Увлечения</a></li>
+      <li><a href="group.html">Группа</a></li>
+      <li><a href="sps.html">СПС</a></li>
+    </ul>
+  </nav>
+</header>
+
+<aside class="side-left" aria-label="Содержание страницы">
+  <h2>На странице</h2>
+  <ul>
+    <li><a href="#friends-list">Мои друзья</a></li>
+    <li><a href="#friends-cards">Карточки друзей</a></li>
+    <li><a href="#friends-contacts">Контакты друзей</a></li>
+  </ul>
+</aside>
+
+<main>
+  <section id="friends-list">
+    <h2>Мои друзья</h2>
+    <figure>
+      <img class="hero" src="images/friends.svg" alt="Фото четырёх друзей" width="700" height="180">
+      <figcaption>Фото друзей (фото пока нет)</figcaption>
+    </figure>
+    <p>Друзья — это люди, с которыми интересно общаться, работать над проектами и просто проводить время. Ниже — <strong>несколько человек</strong>, которых я знаю дольше всего, и то, чем они увлекаются.</p>
+  </section>
+
+  <section id="friends-cards">
+    <h2>Карточки друзей</h2>
+    <!-- Flexbox с flex-wrap: карточки переносятся на новую строку -->
+    <ul class="row friends">
+      <li class="card">
+        <h3>Алексей Дудка</h3>
+        <ul><li>программирование на Python</li><li>настольные игры</li></ul>
+        <p class="met"><span class="term">Знакомство:</span> познакомились в одной группе по интересам.</p>
+      </li>
+      <li class="card">
+        <h3>Тимофей Донченко</h3>
+        <ul><li>компьютерные игры</li><li>изучение иностранных языков</li></ul>
+        <p class="met"><span class="term">Знакомство:</span> <span class="important">друзья со школы</span> — знакомы дольше всех.</p>
+      </li>
+      <li class="card">
+        <h3>Егор Будко</h3>
+        <ul><li>создание музыки</li><li>КВН</li></ul>
+        <p class="met"><span class="term">Знакомство:</span> познакомились в спортивной школе.</p>
+      </li>
+      <li class="card">
+        <h3>Максим Павлючков</h3>
+        <ul><li>программирование на Python</li><li>создание и разработка игр</li></ul>
+        <p class="met"><span class="term">Знакомство:</span> познакомились на паре по программированию.</p>
+      </li>
+    </ul>
+    <p><a href="#top">Вернуться к началу</a></p>
+  </section>
+  <section id="friends-contacts">
+    <h2>Контакты друзей</h2>
+    <p>Контактные данные условные (учебный пример): телефоны и адреса заменены заглушками.</p>
+    <div class="table-tools">
+      <div class="field">
+        <label for="tbl-friends-q">Поиск по таблице</label>
+        <input class="control" type="search" id="tbl-friends-q" data-filter-for="tbl-friends" placeholder="Введите имя или email">
+      </div>
+    </div>
+    <table class="responsive" id="tbl-friends" data-sortable>
+      <caption>Контакты друзей</caption>
+      <thead><tr><th scope="col" aria-sort="none"><button class="sort-btn" type="button" data-type="text">Имя</button></th><th scope="col" aria-sort="none"><button class="sort-btn" type="button" data-type="text">Телефон</button></th><th scope="col" aria-sort="none"><button class="sort-btn" type="button" data-type="text">Email</button></th></tr></thead>
+      <tbody>
+        <tr><td data-label="Имя">Алексей Дудка</td><td data-label="Телефон"><a href="tel:+79000000001">+7 (900) 000-00-01</a></td><td data-label="Email"><a href="mailto:alexey@example.com">alexey@example.com</a></td></tr>
+        <tr><td data-label="Имя">Тимофей Донченко</td><td data-label="Телефон"><a href="tel:+79000000002">+7 (900) 000-00-02</a></td><td data-label="Email"><a href="mailto:timofey@example.com">timofey@example.com</a></td></tr>
+        <tr><td data-label="Имя">Егор Будко</td><td data-label="Телефон"><a href="tel:+79000000003">+7 (900) 000-00-03</a></td><td data-label="Email"><a href="mailto:egor@example.com">egor@example.com</a></td></tr>
+        <tr><td data-label="Имя">Максим Павлючков</td><td data-label="Телефон"><a href="tel:+79000000004">+7 (900) 000-00-04</a></td><td data-label="Email"><a href="mailto:maxim@example.com">maxim@example.com</a></td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row" colspan="2">Всего контактов</th><td data-count="tbl-friends">4</td></tr></tfoot>
+    </table>
+    <p class="hint">Нажмите на заголовок столбца, чтобы отсортировать таблицу.</p>
+    <p><a href="#top">Вернуться к началу</a></p>
+  </section>
+</main>
+
+<aside class="side-right">
+  <h2>Связь с другими разделами</h2>
+  <p>Подробнее о совместных интересах можно узнать на странице <a href="hobbies.html">«Увлечения»</a>.</p>
+</aside>
+
+<footer><p>&copy; 2026 Иван Попков, группа ПИЖ-б-о-26-2</p></footer>
+<script src="js/forms.js" defer></script>
+<script src="js/tables.js" defer></script>
+</body>
+</html>
