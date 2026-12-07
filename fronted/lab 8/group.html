@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<!-- group.html — Лабораторная работа №8: JavaScript, DOM и события -->
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Группа — Личный сайт студента</title>
+  <link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<header id="top">
+  <a id="logo" href="index.html" title="На главную">ИП</a>
+  <h1>Моя группа</h1>
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Открыть или закрыть меню">
+  <label for="nav-toggle" class="burger"><span class="burger-icon" aria-hidden="true"></span>Меню</label>
+  <nav aria-label="Навигация по сайту">
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="about.html">Обо мне</a></li>
+      <li><a href="friends.html">Друзья</a></li>
+      <li><a href="hobbies.html">Увлечения</a></li>
+      <li><a href="group.html" aria-current="page">Группа</a></li>
+      <li><a href="sps.html">СПС</a></li>
+      <li class="nav-theme"><button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span><span class="theme-text">Тёмная тема</span></button></li>
+    </ul>
+  </nav>
+</header>
+
+<aside class="side-left" aria-label="Содержание страницы">
+  <h2>На странице</h2>
+  <ul>
+    <li><a href="#about-group">О группе</a></li>
+    <li><a href="#students">Список студентов</a></li>
+    <li><a href="#schedule">Расписание</a></li>
+    <li><a href="#registration">Регистрация</a></li>
+  </ul>
+</aside>
+
+<main>
+  <section id="about-group">
+    <h2>О группе</h2>
+    <figure>
+      <img class="hero" src="images/group.svg" alt="Фото студентов группы ПИЖ-б-о-26-2" width="700" height="220">
+      <figcaption>Фото группы (пока фото нет)</figcaption>
+    </figure>
+    <p>Наша группа — <strong>ПИЖ-б-о-26-2</strong>. Мы учимся на первом курсе и осваиваем основы веб-разработки. Группа хорошая, дружная, мы помогаем друг другу с заданиями и вместе готовимся к защитам лабораторных работ.</p>
+    <h3>Основные сведения</h3>
+    <dl class="facts">
+      <dt>Куратор:</dt>
+      <dd>Потапов Иван</dd>
+      <dt>Староста:</dt>
+      <dd>Тоторкулова Айхан</dd>
+      <dt>Расписание:</dt>
+      <dd>Понедельник — лабораторная работа,<br>раз в 2 недели</dd>
+    </dl>
+  </section>
+  <section id="students">
+    <h2>Список студентов</h2>
+    <div class="table-tools">
+      <div class="field"><label for="student-search">Поиск по фамилии</label>
+        <input class="control" type="search" id="student-search" data-search-for="tbl-students" data-search-col="1" placeholder="Например, Попков" autocomplete="off"></div>
+    </div>
+    <p class="hint" id="student-search-status" role="status"></p>
+    <table class="responsive" id="tbl-students">
+      <caption>Студенты группы ПИЖ-б-о-26-2</caption>
+      <thead><tr><th scope="col" class="num">№</th><th scope="col">Студент</th><th scope="col">Роль</th></tr></thead>
+      <tbody>
+        <tr><td data-label="№" class="num">1</td><td data-label="Студент">Попков Иван</td><td data-label="Роль">Студент</td></tr>
+        <tr><td data-label="№" class="num">2</td><td data-label="Студент">Магомадов Юсуп</td><td data-label="Роль">Студент</td></tr>
+        <tr><td data-label="№" class="num">3</td><td data-label="Студент">Павлючков Максим</td><td data-label="Роль">Студент</td></tr>
+        <tr><td data-label="№" class="num">4</td><td data-label="Студент">Тоторкулова Айхан</td><td data-label="Роль">Староста</td></tr>
+        <tr><td data-label="№" class="num">5</td><td data-label="Студент">Мовзалевская Валентина</td><td data-label="Роль">Студент</td></tr>
+        <tr><td data-label="№" class="num">6</td><td data-label="Студент">Мирзаханян Артем</td><td data-label="Роль">Студент</td></tr>
+        <tr><td data-label="№" class="num">7</td><td data-label="Студент">Захаров Павел</td><td data-label="Роль">Студент</td></tr>
+        <tr><td data-label="№" class="num">8</td><td data-label="Студент">Сафонов Ярослав</td><td data-label="Роль">Студент</td></tr>
+        <tr><td data-label="№" class="num">9</td><td data-label="Студент">Игнатова Анастасия</td><td data-label="Роль">Студент</td></tr>
+        <tr><td data-label="№" class="num">10</td><td data-label="Студент">Путятин Игорь</td><td data-label="Роль">Студент</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row" colspan="2">Показано студентов</th><td>10 (и многие другие)</td></tr></tfoot>
+    </table>
+  </section>
+
+  <section id="schedule">
+    <h2>Расписание</h2>
+    <p>Расписание частично условное.</p>
+    <p><button class="btn btn-secondary" type="button" id="schedule-toggle" aria-expanded="false" aria-controls="schedule-content">Показать расписание</button></p>
+    <div id="schedule-content">
+    <div class="table-wrap">
+    <table class="groups" id="tbl-schedule">
+      <caption>Расписание группы</caption>
+      <thead><tr><th scope="col">День</th><th scope="col">Тип занятия</th><th scope="col">Предмет</th></tr></thead>
+      <tbody>
+        <tr><th scope="rowgroup" rowspan="1">Понедельник</th><td>Лабораторная работа (раз в 2 недели)</td><td>Введение во frontend-разработку</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="rowgroup" rowspan="2">Вторник</th><td>Лекция</td><td>Основы программной инженерии</td></tr>
+        <tr><td>Практика</td><td>Информатика</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="rowgroup" rowspan="2">Четверг</th><td>Лекция</td><td>Введение во frontend-разработку</td></tr>
+        <tr><td>Практика</td><td>Английский язык</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row" colspan="2">Всего занятий</th><td>5</td></tr></tfoot>
+    </table>
+    </div>
+    <p class="hint">Ячейки дней объединены по вертикали (rowspan).</p>
+    </div>
+  </section>
+
+  <section id="registration">
+    <h2>Регистрация в группе</h2>
+    <form action="#" method="post" enctype="multipart/form-data" data-demo>
+      <fieldset>
+        <legend>Личные данные</legend>
+        <div class="form-grid">
+          <div class="field"><label class="req" for="rg-first">Имя</label>
+            <input class="control" type="text" id="rg-first" name="first_name" minlength="2" maxlength="40" pattern="[A-Za-zА-Яа-яЁё\-]{2,40}" autocomplete="given-name" required>
+            <p class="error">Только буквы, от 2 символов.</p></div>
+          <div class="field"><label class="req" for="rg-last">Фамилия</label>
+            <input class="control" type="text" id="rg-last" name="last_name" minlength="2" maxlength="40" pattern="[A-Za-zА-Яа-яЁё\-]{2,40}" autocomplete="family-name" required>
+            <p class="error">Только буквы, от 2 символов.</p></div>
+          <div class="field"><label class="req" for="rg-birth">Дата рождения</label>
+            <input class="control" type="date" id="rg-birth" name="birth" min="1960-01-01" max="2012-12-31" required>
+            <p class="error">Укажите дату от 1960 до 2012 года.</p></div>
+          <div class="field"><label for="rg-group">Группа</label>
+            <input class="control" type="text" id="rg-group" name="group" value="ПИЖ-б-о-26-2" readonly>
+            <p class="hint">Поле только для чтения.</p></div>
+          <fieldset class="span-2 checks">
+            <legend>Пол</legend>
+            <label class="check"><input type="radio" name="gender" value="m" required> Мужской</label>
+            <label class="check"><input type="radio" name="gender" value="f"> Женский</label>
+          </fieldset>
+          <div class="field span-2"><label for="rg-country">Страна</label>
+            <select class="control" id="rg-country" name="country">
+              <option value="">— выберите страну —</option>
+              <optgroup label="Россия и СНГ"><option value="ru">Россия</option><option value="by">Беларусь</option><option value="kz">Казахстан</option></optgroup>
+              <optgroup label="Другие"><option value="other">Другая страна</option></optgroup>
+            </select></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Учётная запись</legend>
+        <div class="form-grid">
+          <div class="field span-2"><label class="req" for="rg-email">Электронная почта</label>
+            <input class="control" type="email" id="rg-email" name="email" autocomplete="email" required>
+            <p class="error">Введите корректный адрес электронной почты.</p></div>
+          <div class="field"><label class="req" for="rg-pass">Пароль</label>
+            <input class="control" type="password" id="rg-pass" name="password" minlength="8" pattern="(?=.*\d)(?=.*[A-Za-zА-Яа-я]).{8,}" autocomplete="new-password" required>
+            <p class="hint">Не менее 8 символов, буквы и цифры.</p>
+            <p class="error">Пароль: от 8 символов, хотя бы одна буква и одна цифра.</p></div>
+          <div class="field"><label class="req" for="rg-pass2">Повтор пароля</label>
+            <input class="control" type="password" id="rg-pass2" name="password2" autocomplete="new-password" data-match="rg-pass" required>
+            <p class="error">Пароли не совпадают.</p></div>
+          <div class="field span-2"><label for="rg-photo">Фотография</label>
+            <input class="control" type="file" id="rg-photo" name="photo" accept="image/*">
+            <p class="hint">Необязательно. Допустимы изображения.</p></div>
+        </div>
+        <label class="check"><input type="checkbox" name="agree" required> Согласен с правилами и обработкой данных</label>
+      </fieldset>
+      <div class="actions">
+        <button class="btn" type="submit">Зарегистрироваться</button>
+        <button class="btn btn-secondary" type="reset">Очистить</button>
+        <p class="form-status" role="status"></p>
+      </div>
+    </form>
+  </section>
+</main>
+
+<aside class="side-right">
+  <h2>Полезно знать</h2>
+  <p>Работы принимаются на защите <em class="important">в порядке очереди</em>.</p>
+  <p><a href="index.html">Вернуться на главную</a></p>
+</aside>
+
+<footer><p>&copy; 2026 Иван Попков, группа ПИЖ-б-о-26-2</p><p class="clock">Сейчас: <time id="clock">—</time></p></footer>
+<script src="js/forms.js" defer></script>
+<script src="js/tables.js" defer></script>
+<script src="js/motion.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>

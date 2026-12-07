@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<!-- hobbies.html — Лабораторная работа №8: JavaScript, DOM и события -->
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Увлечения — Личный сайт студента</title>
+  <link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<header id="top">
+  <a id="logo" href="index.html" title="На главную">ИП</a>
+  <h1>Мои увлечения</h1>
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Открыть или закрыть меню">
+  <label for="nav-toggle" class="burger"><span class="burger-icon" aria-hidden="true"></span>Меню</label>
+  <nav aria-label="Навигация по сайту">
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="about.html">Обо мне</a></li>
+      <li><a href="friends.html">Друзья</a></li>
+      <li><a href="hobbies.html" aria-current="page">Увлечения</a></li>
+      <li><a href="group.html">Группа</a></li>
+      <li><a href="sps.html">СПС</a></li>
+      <li class="nav-theme"><button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span><span class="theme-text">Тёмная тема</span></button></li>
+    </ul>
+  </nav>
+</header>
+
+<aside class="side-left" aria-label="Содержание страницы">
+  <h2>На странице</h2>
+  <ul>
+    <li><a href="#hobbies-list">Чем я занимаюсь</a></li>
+    <li><a href="#hobbies-details">Подробнее</a></li>
+    <li><a href="#gallery">Галерея</a></li>
+    <li><a href="#hobbies-table">Таблица увлечений</a></li>
+    <li><a href="#todo">Список дел</a></li>
+  </ul>
+</aside>
+
+<main>
+  <section id="hobbies-list">
+    <h2>Чем я занимаюсь в свободное время</h2>
+    <figure>
+      <picture>
+        <!-- art direction: на телефоне — баннер 2×2 -->
+        <source media="(max-width: 47.99rem)" type="image/webp" srcset="images/hobbies-mobile.webp">
+        <source media="(max-width: 47.99rem)" srcset="images/hobbies-mobile.jpg">
+        <source type="image/webp" srcset="images/hobbies-480.webp 480w, images/hobbies-960.webp 960w, images/hobbies-1792.webp 1792w" sizes="(min-width: 64rem) 40rem, 90vw">
+        <img class="hero" src="images/hobbies-960.jpg" srcset="images/hobbies-480.jpg 480w, images/hobbies-960.jpg 960w, images/hobbies.jpg 1792w" sizes="(min-width: 64rem) 40rem, 90vw" alt="Четыре карточки увлечений: программирование, фотография, велопрогулки, настольные игры" width="960" height="317">
+      </picture>
+      <figcaption>Основные увлечения</figcaption>
+    </figure>
+    <p>Кроме учёбы, у меня есть несколько увлечений, которые помогают отдыхать и <em>набираться новых идей</em>. Вот они в порядке предпочтения:</p>
+    <ol>
+      <li>Программирование<ul><li>небольшие учебные проекты</li><li>решение задач на алгоритмы</li></ul></li>
+      <li>Фотография<ul><li>городские пейзажи</li><li>уличная съёмка</li></ul></li>
+      <li>Велосипедные прогулки</li>
+      <li>Настольные игры</li>
+    </ol>
+  </section>
+
+  <section id="gallery">
+    <h2>Галерея</h2>
+    <p>Нажмите на миниатюру, чтобы заменить основное изображение.</p>
+    <figure class="gallery-main">
+      <img id="gallery-main" class="hero" src="images/hobbies-960.jpg" alt="Четыре карточки увлечений" width="960" height="540">
+      <figcaption id="gallery-caption">Увлечения</figcaption>
+    </figure>
+    <ul class="thumbs">
+      <li><button class="thumb" type="button" aria-pressed="true" data-src="images/hobbies-960.jpg" data-alt="Четыре карточки увлечений" data-caption="Увлечения"><img src="images/hobbies-480.jpg" alt="Миниатюра: увлечения" width="96" height="64"></button></li>
+      <li><button class="thumb" type="button" aria-pressed="false" data-src="images/foto-640.jpg" data-alt="Фото студента Ивана Попкова" data-caption="Моё фото"><img src="images/foto-320.jpg" alt="Миниатюра: моё фото" width="96" height="64"></button></li>
+      <li><button class="thumb" type="button" aria-pressed="false" data-src="images/friends.svg" data-alt="Четыре друга" data-caption="Друзья"><img src="images/friends.svg" alt="Миниатюра: друзья" width="96" height="64"></button></li>
+      <li><button class="thumb" type="button" aria-pressed="false" data-src="images/group.svg" data-alt="Студенты группы ПИЖ-б-о-26-2" data-caption="Группа"><img src="images/group.svg" alt="Миниатюра: группа" width="96" height="64"></button></li>
+      <li><button class="thumb" type="button" aria-pressed="false" data-src="images/logo.svg" data-alt="Логотип личного сайта" data-caption="Логотип"><img src="images/logo.svg" alt="Миниатюра: логотип" width="96" height="64"></button></li>
+    </ul>
+  </section>
+
+  <section id="hobbies-details">
+    <h2>Подробнее о главных увлечениях</h2>
+    <!-- Grid: галерея карточек, число колонок подбирается автоматически -->
+    <div class="cards wide">
+      <article class="card">
+        <h3>Программирование</h3>
+        <p>Это моё <strong class="important">главное</strong> увлечение. Мне нравится момент, когда написанный код наконец начинает работать.<br>Сейчас изучаю основы веб-разработки на парах введение во frontend разработку.</p>
+      </article>
+      <article class="card">
+        <h3>Фотография</h3>
+        <p>Снимаю на смартфон и иногда на старую камеру. Особенно люблю <em class="highlight">вечерний свет</em> в городе.</p>
+      </article>
+      <article class="card">
+        <h3>Велосипедные прогулки</h3>
+        <p>Отличный способ отвлечься от экрана и проветрить голову.</p>
+      </article>
+      <article class="card">
+        <h3>Настольные игры</h3>
+        <p>Люблю играть вместе с друзьями — это хороший повод собраться.</p>
+      </article>
+    </div>
+    <p><a href="#top">Вернуться к началу</a></p>
+  </section>
+  <section id="hobbies-table">
+    <h2>Таблица увлечений</h2>
+    <p>Личная оценка увлечений по пятибалльной шкале.</p>
+    <table class="responsive" id="tbl-hobbies" data-sortable>
+      <caption>Мои увлечения</caption>
+      <thead><tr><th scope="col" aria-sort="none"><button class="sort-btn" type="button" data-type="text">Название</button></th><th scope="col" aria-sort="none"><button class="sort-btn" type="button" data-type="text">Описание</button></th><th scope="col" class="num" aria-sort="none"><button class="sort-btn" type="button" data-type="num">Оценка</button></th></tr></thead>
+      <tbody>
+        <tr><td data-label="Название">Программирование</td><td data-label="Описание">Небольшие учебные проекты и задачи на алгоритмы</td><td data-label="Оценка" class="num">5</td></tr>
+        <tr><td data-label="Название">Фотография</td><td data-label="Описание">Городские пейзажи и уличная съёмка</td><td data-label="Оценка" class="num">4</td></tr>
+        <tr><td data-label="Название">Велосипедные прогулки</td><td data-label="Описание">Отдых от экрана и свежий воздух</td><td data-label="Оценка" class="num">4</td></tr>
+        <tr><td data-label="Название">Настольные игры</td><td data-label="Описание">Вечера с друзьями</td><td data-label="Оценка" class="num">3</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row" colspan="2">Средняя оценка</th><td class="num">4</td></tr></tfoot>
+    </table>
+  </section>
+
+  <section id="todo">
+    <h2>Список дел</h2>
+    <p>Задачи сохраняются в браузере (localStorage).</p>
+    <form id="todo-form" class="inline-form" novalidate>
+      <div class="field">
+        <label class="req" for="todo-input">Новая задача</label>
+        <input class="control" type="text" id="todo-input" name="task" maxlength="100" autocomplete="off" placeholder="Например, дочитать главу">
+        <p class="error"></p>
+      </div>
+      <button class="btn" type="submit">Добавить</button>
+    </form>
+    <div class="todo-tools">
+      <div class="todo-filters" role="group" aria-label="Фильтр задач">
+        <button class="btn btn-secondary" type="button" data-filter="all" aria-pressed="true">Все</button>
+        <button class="btn btn-secondary" type="button" data-filter="active" aria-pressed="false">Активные</button>
+        <button class="btn btn-secondary" type="button" data-filter="done" aria-pressed="false">Выполненные</button>
+      </div>
+      <p class="hint" id="todo-counter" role="status"></p>
+      <button class="btn btn-secondary" type="button" id="todo-clear">Удалить выполненные</button>
+    </div>
+    <ul class="todo-list" id="todo-list"></ul>
+    <p class="hint" id="todo-empty">Задач пока нет.</p>
+  </section>
+</main>
+
+<aside class="side-right">
+  <h2>Интересный факт</h2>
+  <p>Фотография и программирование позволяют по-разному работать с деталями и результатом.</p>
+</aside>
+
+<footer><p>&copy; 2026 Иван Попков, группа ПИЖ-б-о-26-2</p><p class="clock">Сейчас: <time id="clock">—</time></p></footer>
+<script src="js/forms.js" defer></script>
+<script src="js/tables.js" defer></script>
+<script src="js/motion.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>

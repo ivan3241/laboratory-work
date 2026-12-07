@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!-- about.html — Лабораторная работа №8: JavaScript, DOM и события -->
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Обо мне — Личный сайт студента</title>
+  <link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<header id="top">
+  <a id="logo" href="index.html" title="На главную">ИП</a>
+  <h1>Обо мне</h1>
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Открыть или закрыть меню">
+  <label for="nav-toggle" class="burger"><span class="burger-icon" aria-hidden="true"></span>Меню</label>
+  <nav aria-label="Навигация по сайту">
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="about.html" aria-current="page">Обо мне</a></li>
+      <li><a href="friends.html">Друзья</a></li>
+      <li><a href="hobbies.html">Увлечения</a></li>
+      <li><a href="group.html">Группа</a></li>
+      <li><a href="sps.html">СПС</a></li>
+      <li class="nav-theme"><button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span><span class="theme-text">Тёмная тема</span></button></li>
+    </ul>
+  </nav>
+</header>
+
+<aside class="side-left" aria-label="Содержание страницы">
+  <h2>На странице</h2>
+  <ul>
+    <li><a href="#bio">Биография</a></li>
+    <li><a href="#facts">Краткие сведения</a></li>
+    <li><a href="#skills">Навыки</a></li>
+    <li><a href="#skills-table">Таблица навыков</a></li>
+    <li><a href="#map">Карта</a></li>
+  </ul>
+</aside>
+
+<main>
+  <section id="bio">
+    <h2>Биография</h2>
+    <p><button class="btn btn-secondary" type="button" id="details-button" aria-expanded="true" aria-controls="details">Скрыть подробности</button></p>
+    <div class="about-grid">
+      <figure>
+        <picture>
+          <source type="image/webp" srcset="images/foto-320.webp 320w, images/foto-640.webp 640w, images/foto-1000.webp 1000w" sizes="(min-width: 48rem) 20vw, 16rem">
+          <img class="hero" src="images/foto-640.jpg" srcset="images/foto-320.jpg 320w, images/foto-640.jpg 640w, images/foto-1000.jpg 1000w" sizes="(min-width: 48rem) 20vw, 16rem" alt="Изображение студента Ивана Попкова" width="640" height="640" loading="lazy">
+        </picture>
+        <figcaption>Мое фото</figcaption>
+      </figure>
+      <div id="details">
+        <article>
+          <p>Меня зовут <strong>Иван Попков</strong>. Я родился и вырос в селе Дивном, Ставропольский край. После школы поступил в университет на направление «Программная инженерия».</p>
+          <p>С детства меня интересовало, как устроены сайты и приложения, поэтому я решил <em>научиться создавать их сам</em>.</p>
+        </article>
+        <blockquote>
+          <p>Лучший способ понять веб — собрать свою первую страницу самому.</p>
+          <p class="quote-author">— мой девиз в учёбе</p>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="facts">
+    <h2>Краткие сведения</h2>
+    <dl class="facts">
+      <dt>Учёба:</dt>
+      <dd>СКФУ, Институт перспективной инженерии, группа ПИЖ-б-о-26-2, 1 курс</dd>
+      <dt>Город:</dt>
+      <dd>Ставрополь</dd>
+      <dt>Языки:</dt>
+      <dd>Русский, английский</dd>
+    </dl>
+  </section>
+
+  <section id="skills">
+    <h2>Навыки</h2>
+    <p>Вот что я уже умею и <span class="highlight">чему продолжаю учиться</span>:</p>
+    <ol class="skills-list">
+      <li><span class="term">HTML</span><ul><li>структура документа</li><li>заголовки, абзацы и списки</li><li>семантические теги HTML5</li></ul></li>
+      <li><span class="term">Работа с инструментами разработчика</span><ul><li>Visual Studio Code</li><li>Git и система контроля версий</li><li>инструменты разработчика в браузере</li></ul></li>
+      <li><span class="term">Командная работа</span><ul><li>распределение задач</li><li>обсуждение и разбор чужого кода</li></ul></li>
+    </ol>
+    <p><a href="#top">Вернуться к началу страницы</a></p>
+    <p><a href="https://github.com/ivan3241" target="_blank" rel="noopener noreferrer">Перейти на GitHub</a></p>
+  </section>
+
+  <section id="skills-table">
+    <h2>Таблица навыков</h2>
+    <table class="responsive groups">
+      <caption>Таблица навыков</caption>
+      <thead><tr><th scope="col">Навык</th><th scope="col">Уровень</th><th scope="col" class="num">Год освоения</th></tr></thead>
+      <tbody>
+        <tr><th scope="colgroup" colspan="3">Frontend</th></tr>
+        <tr><td data-label="Навык">HTML</td><td data-label="Уровень">Базовый</td><td data-label="Год освоения" class="num">2026</td></tr>
+        <tr><td data-label="Навык">CSS</td><td data-label="Уровень">Начальный</td><td data-label="Год освоения" class="num">2026</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="colgroup" colspan="3">Инструменты</th></tr>
+        <tr><td data-label="Навык">Visual Studio Code</td><td data-label="Уровень">Уверенный пользователь</td><td data-label="Год освоения" class="num">2026</td></tr>
+        <tr><td data-label="Навык">Git</td><td data-label="Уровень">Начальный</td><td data-label="Год освоения" class="num">2026</td></tr>
+        <tr><td data-label="Навык">Инструменты разработчика в браузере</td><td data-label="Уровень">Начальный</td><td data-label="Год освоения" class="num">2026</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="colgroup" colspan="3">Командная работа</th></tr>
+        <tr><td data-label="Навык">Разбор чужого кода</td><td data-label="Уровень">Базовый</td><td data-label="Год освоения" class="num">2026</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row" colspan="2">Всего навыков</th><td class="num">6</td></tr></tfoot>
+    </table>
+    <p class="hint">Навыки сгруппированы по направлениям (объединённые ячейки colspan).</p>
+  </section>
+
+  <section id="map">
+    <h2>Интерактивная карта</h2>
+    <p>Условная карта Ставропольского края без внешних сервисов. Клик по свободной области добавляет метку; клик по метке выбирает её, следующий клик переносит выбранную метку. С клавиатуры: Tab к метке, стрелки — сдвиг, Enter на карте — метка в центре.</p>
+    <div class="map-wrap">
+      <div class="map" id="map-area" tabindex="0" role="application" aria-label="Интерактивная карта. Клик добавляет или переносит метку.">
+        <span class="map-label map-label-n">С</span><span class="map-label map-label-w">41,0° в. д.</span><span class="map-label map-label-e">43,8° в. д.</span>
+      </div>
+      <div class="map-side">
+        <p>Выбрано: <output id="map-coords" for="map-area">метка не выбрана</output></p>
+        <ol id="map-list" class="map-list"></ol>
+        <div class="actions">
+          <button class="btn btn-secondary" type="button" id="map-clear">Очистить</button>
+          <button class="btn btn-secondary" type="button" id="map-reset">Исходные метки</button>
+        </div>
+      </div>
+    </div>
+    <p class="hint">Координаты условные: карта линейно покрывает 41,0–43,8° в. д. и 44,6–46,2° с. ш.</p>
+  </section>
+</main>
+
+<aside class="side-right">
+  <h2>Интересный факт</h2>
+  <p>Практика с небольшими HTML-проектами помогает мне лучше понять структуру веб-страницы.</p>
+</aside>
+
+<footer><p>&copy; 2026 Иван Попков, группа ПИЖ-б-о-26-2</p><p class="clock">Сейчас: <time id="clock">—</time></p></footer>
+<script src="js/forms.js" defer></script>
+<script src="js/tables.js" defer></script>
+<script src="js/motion.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>
