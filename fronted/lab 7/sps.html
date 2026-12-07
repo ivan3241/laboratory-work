@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<!-- sps.html — Лабораторная работа №7: декоративные эффекты CSS -->
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>СПС — Личный сайт студента</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <a id="logo" href="index.html" title="На главную">ИП</a>
+  <h1>Инженерия сложных программных систем</h1>
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Открыть или закрыть меню">
+  <label for="nav-toggle" class="burger"><span class="burger-icon" aria-hidden="true"></span>Меню</label>
+  <nav aria-label="Навигация по сайту">
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="about.html">Обо мне</a></li>
+      <li><a href="friends.html">Друзья</a></li>
+      <li><a href="hobbies.html">Увлечения</a></li>
+      <li><a href="group.html">Группа</a></li>
+      <li><a href="sps.html" aria-current="page">СПС</a></li>
+    </ul>
+  </nav>
+</header>
+
+<aside class="side-left" aria-label="Содержание страницы">
+  <h2>На странице</h2>
+  <ul>
+    <li><a href="#architecture">Архитектурный контекст</a></li>
+    <li><a href="#components">Ключевые компоненты</a></li>
+    <li><a href="#interfaces">Интерфейсы</a></li>
+    <li><a href="#scheme">Схема системы</a></li>
+    <li><a href="#stack">Технологический стек</a></li>
+    <li><a href="#device-config">Настройки устройства</a></li>
+    <li><a href="#telemetry">Телеметрия</a></li>
+    <li><a href="#arch-feedback">Обратная связь</a></li>
+    <li><a href="#roadmap">Направления развития</a></li>
+  </ul>
+</aside>
+
+<main>
+  <section id="architecture">
+    <h2>Архитектурный контекст</h2>
+    <p><span class="term">Сложная программная система</span> (СПС) состоит из множества взаимодействующих компонентов: интерфейсов, сервисов, баз данных и средств мониторинга. Главная задача инженера — сделать такую систему <span class="highlight">понятной, надёжной и сопровождаемой</span>.</p>
+    <blockquote>
+      <p>Сложность нельзя убрать полностью, но её можно разделить на понятные части.</p>
+      <p class="quote-author">— принцип разделения ответственности</p>
+    </blockquote>
+    <h3>Слои архитектуры</h3>
+    <div class="table-wrap">
+    <table class="groups" id="tbl-layers">
+      <caption>Слои архитектуры</caption>
+      <thead><tr><th scope="col">Слой</th><th scope="col">Элемент</th><th scope="col">Описание</th></tr></thead>
+      <tbody>
+        <tr><th scope="rowgroup" rowspan="2">Уровень представления</th><td>Веб-интерфейс</td><td>Панели мониторинга и формы оператора</td></tr>
+        <tr><td>Технологии</td><td>HTML, CSS, JavaScript</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="rowgroup" rowspan="2">Уровень бизнес-логики</th><td>Сервисы и API</td><td>Серверные сервисы</td></tr>
+        <tr><td>Обработка</td><td>Запросы и правила предметной области</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="rowgroup" rowspan="2">Уровень данных</th><td>Базы данных</td><td>Реляционные и нереляционные</td></tr>
+        <tr><td>Вспомогательное</td><td>Кэширование и очереди сообщений</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section id="components">
+    <h2>Ключевые компоненты</h2>
+    <p>Основные компоненты системы и их состояние (сгруппированы по назначению):</p>
+    <table class="responsive groups" id="tbl-components">
+      <caption>Реестр компонентов</caption>
+      <thead><tr><th scope="col">Компонент</th><th scope="col">Назначение</th><th scope="col">Технология</th><th scope="col">Статус</th></tr></thead>
+      <tbody>
+        <tr><th scope="colgroup" colspan="4">Серверная часть</th></tr>
+        <tr><td data-label="Компонент">Web-интерфейс</td><td data-label="Назначение">Панель оператора</td><td data-label="Технология">HTML, CSS, JS</td><td data-label="Статус"><span class="status status-ok">OK</span></td></tr>
+        <tr><td data-label="Компонент">API-шлюз</td><td data-label="Назначение">Единая точка входа для запросов</td><td data-label="Технология">REST, JSON</td><td data-label="Статус"><span class="status status-ok">OK</span></td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="colgroup" colspan="4">Данные</th></tr>
+        <tr><td data-label="Компонент">База данных</td><td data-label="Назначение">Хранение данных системы</td><td data-label="Технология">PostgreSQL</td><td data-label="Статус"><span class="status status-warn">WARN</span></td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="colgroup" colspan="4">Наблюдаемость</th></tr>
+        <tr><td data-label="Компонент">Мониторинг</td><td data-label="Назначение">Сбор метрик и оповещения</td><td data-label="Технология">Prometheus</td><td data-label="Статус"><span class="status status-error">ERROR</span></td></tr>
+        <tr><td data-label="Компонент">Дашборды</td><td data-label="Назначение">Отображение метрик</td><td data-label="Технология">Grafana</td><td data-label="Статус"><span class="status status-error">ERROR</span></td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row" colspan="3">Всего компонентов</th><td>5 (OK: 2, WARN: 1, ERROR: 2)</td></tr></tfoot>
+    </table>
+    <p><a href="#top">Вернуться к началу страницы</a></p>
+  </section>
+
+  <section id="interfaces">
+    <h2>Интерфейсы</h2>
+    <p>Компоненты обмениваются данными через чётко определённые интерфейсы. Матрица показывает, кто к кому обращается и по какому протоколу:</p>
+    <div class="table-wrap">
+    <table class="matrix" id="tbl-matrix">
+      <caption>Матрица интерфейсов</caption>
+      <thead>
+        <tr><td rowspan="2"></td><th scope="colgroup" colspan="3">Вызываемый компонент</th></tr>
+        <tr><th scope="col">Web-интерфейс</th><th scope="col">API-шлюз</th><th scope="col">База данных</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Web-интерфейс</th><td>—</td><td>REST, JSON</td><td>—</td></tr>
+        <tr><th scope="row">API-шлюз</th><td>—</td><td>—</td><td>SQL</td></tr>
+        <tr><th scope="row">Мониторинг</th><td>—</td><td>метрики Prometheus</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section id="scheme">
+    <h2>Анимированная схема системы</h2>
+    <p>Слои архитектуры, компоненты и потоки данных между ними. Наведите курсор на компонент (или перейдите к нему клавишей Tab), чтобы перевернуть карточку. Точки на линиях показывают направление обмена, цвет и подпись индикатора — состояние компонента.</p>
+    <div id="viz">
+      <div class="scheme-tools">
+        <button class="btn btn-secondary" type="button" id="scheme-toggle" aria-pressed="false">Пауза анимации</button>
+        <ul class="legend" aria-label="Обозначения состояний">
+          <li><span class="dot"></span>Норма</li>
+          <li><span class="dot dot-warn"></span>Предупреждение</li>
+          <li><span class="dot dot-error"></span>Тревога / ошибка</li>
+        </ul>
+      </div>
+
+      <div class="scheme">
+        <div class="layer layer-ui" style="--i:0">
+          <h3 class="layer-title">Уровень представления</h3>
+          <div class="nodes">
+        <div class="node" role="group" tabindex="0" data-state="ok" style="--i:0" aria-label="Web-интерфейс: ok. Панель оператора: формы настроек и таблицы телеметрии. Обращается к API-шлюзу по REST/JSON.">
+          <div class="node-inner">
+            <div class="node-face node-front"><span class="node-name">Web-интерфейс</span><span class="node-tech">HTML, CSS, JS</span><span class="node-state"><span class="dot dot-ok"></span>OK</span></div>
+            <div class="node-face node-back" aria-hidden="true">Панель оператора: формы настроек и таблицы телеметрии. Обращается к API-шлюзу по REST/JSON.</div>
+          </div>
+        </div>
+          </div>
+        </div>
+        <div class="flow" style="--i:0"><span class="flow-label">REST, JSON</span></div>
+
+        <div class="layer layer-logic" style="--i:1">
+          <h3 class="layer-title">Уровень бизнес-логики</h3>
+          <div class="nodes">
+        <div class="node" role="group" tabindex="0" data-state="ok" style="--i:1" aria-label="API-шлюз: ok. Единая точка входа для запросов. Передаёт данные в базу по SQL.">
+          <div class="node-inner">
+            <div class="node-face node-front"><span class="node-name">API-шлюз</span><span class="node-tech">REST, JSON</span><span class="node-state"><span class="dot dot-ok"></span>OK</span></div>
+            <div class="node-face node-back" aria-hidden="true">Единая точка входа для запросов. Передаёт данные в базу по SQL.</div>
+          </div>
+        </div>
+          </div>
+        </div>
+        <div class="flow" style="--i:1"><span class="flow-label">SQL</span></div>
+
+        <div class="layer layer-data" style="--i:2">
+          <h3 class="layer-title">Уровень данных</h3>
+          <div class="nodes">
+        <div class="node" role="group" tabindex="0" data-state="warn" style="--i:2" aria-label="База данных: warn. Хранение данных системы. Есть предупреждение: нужно резервирование.">
+          <div class="node-inner">
+            <div class="node-face node-front"><span class="node-name">База данных</span><span class="node-tech">PostgreSQL</span><span class="node-state"><span class="dot dot-warn"></span>WARN</span></div>
+            <div class="node-face node-back" aria-hidden="true">Хранение данных системы. Есть предупреждение: нужно резервирование.</div>
+          </div>
+        </div>
+          </div>
+        </div>
+
+        <div class="flow flow-obs" style="--i:2"><span class="flow-label"><span class="arrow-v">↑</span><span class="arrow-h">←</span> метрики Prometheus</span></div>
+        <div class="layer layer-obs" style="--i:3">
+          <h3 class="layer-title">Наблюдаемость</h3>
+          <div class="nodes">
+        <div class="node" role="group" tabindex="0" data-state="error" style="--i:3" aria-label="Мониторинг: error. Сбор метрик и оповещения. Сейчас недоступен — нужно восстановить.">
+          <div class="node-inner">
+            <div class="node-face node-front"><span class="node-name">Мониторинг</span><span class="node-tech">Prometheus</span><span class="node-state"><span class="dot dot-error"></span>ERROR</span></div>
+            <div class="node-face node-back" aria-hidden="true">Сбор метрик и оповещения. Сейчас недоступен — нужно восстановить.</div>
+          </div>
+        </div>
+        <div class="node" role="group" tabindex="0" data-state="error" style="--i:4" aria-label="Дашборды: error. Отображение метрик. Без мониторинга данных для панелей нет.">
+          <div class="node-inner">
+            <div class="node-face node-front"><span class="node-name">Дашборды</span><span class="node-tech">Grafana</span><span class="node-state"><span class="dot dot-error"></span>ERROR</span></div>
+            <div class="node-face node-back" aria-hidden="true">Отображение метрик. Без мониторинга данных для панелей нет.</div>
+          </div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="live">
+        <div class="live-head">
+          <span class="spinner" aria-hidden="true"></span>
+          <h3>Телеметрия в реальном времени</h3>
+          <button class="btn" type="button" id="sim-alarm">Смоделировать превышение порога</button>
+        </div>
+        <p class="hint">Значения обновляются раз в 2 секунды (имитация). Порог тревоги температуры берётся из поля «Порог тревоги» в форме ниже.</p>
+        <ul class="metrics">
+          <li class="metric" data-metric="temp" data-state="ok" style="--level:0.452">
+            <span class="metric-name">Температура</span>
+            <div class="metric-line"><span class="metric-value">45,2</span><span class="metric-unit">°C</span></div>
+            <div class="meter" aria-hidden="true"><span class="meter-fill"></span></div>
+            <span class="status status-ok">Норма</span>
+          </li>
+          <li class="metric" data-metric="pressure" data-state="ok" style="--level:0.426">
+            <span class="metric-name">Давление</span>
+            <div class="metric-line"><span class="metric-value">101,3</span><span class="metric-unit">кПа</span></div>
+            <div class="meter" aria-hidden="true"><span class="meter-fill"></span></div>
+            <span class="status status-ok">Норма</span>
+          </li>
+          <li class="metric" data-metric="voltage" data-state="ok" style="--level:0.656">
+            <span class="metric-name">Напряжение</span>
+            <div class="metric-line"><span class="metric-value">3,28</span><span class="metric-unit">В</span></div>
+            <div class="meter" aria-hidden="true"><span class="meter-fill"></span></div>
+            <span class="status status-ok">Норма</span>
+          </li>
+          <li class="metric" data-metric="vibration" data-state="ok" style="--level:0.100">
+            <span class="metric-name">Вибрация</span>
+            <div class="metric-line"><span class="metric-value">0,02</span><span class="metric-unit">g</span></div>
+            <div class="meter" aria-hidden="true"><span class="meter-fill"></span></div>
+            <span class="status status-ok">Норма</span>
+          </li>
+        </ul>
+        <p class="visually-hidden" id="live-announce" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <h2>Технологический стек</h2>
+    <table class="responsive" id="tbl-stack">
+      <caption>Технологический стек</caption>
+      <thead><tr><th scope="col">Область</th><th scope="col">Технологии</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Область">Frontend</td><td data-label="Технологии">HTML5, CSS3, адаптивная вёрстка (Flexbox, Grid), формы и таблицы</td></tr>
+        <tr><td data-label="Область">Инструменты</td><td data-label="Технологии">Visual Studio Code, Git, Figma, инструменты разработчика в браузере</td></tr>
+        <tr><td data-label="Область">Контроль качества</td><td data-label="Технологии">валидация кода, <span class="important">проверка на разных устройствах</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="device-config">
+    <h2>Настройки устройства</h2>
+    <form action="#" method="post" data-demo>
+      <fieldset>
+        <legend>Настройки устройства</legend>
+        <div class="form-grid">
+          <div class="field"><label class="req" for="device_name">Имя устройства</label>
+            <input class="control" type="text" id="device_name" name="device_name" maxlength="40" placeholder="Датчик-01" required>
+            <p class="error">Укажите имя устройства.</p></div>
+          <div class="field"><label for="sensor_type">Тип датчика</label>
+            <select class="control" id="sensor_type" name="sensor_type">
+              <option value="temperature">Температура</option><option value="pressure">Давление</option>
+              <option value="voltage">Напряжение</option><option value="vibration">Вибрация</option>
+            </select></div>
+          <div class="field"><label for="poll_interval">Интервал опроса, мс</label>
+            <input class="control" type="number" id="poll_interval" name="poll_interval" min="100" max="60000" step="100" value="1000" required>
+            <p class="hint">От 100 до 60000 мс.</p>
+            <p class="error">Допустимо значение от 100 до 60000.</p></div>
+          <div class="field"><label for="threshold">Порог тревоги</label>
+            <input class="control" type="number" id="threshold" name="threshold" step="0.1" value="80.0">
+            <p class="hint">Шаг 0,1.</p></div>
+          <fieldset class="span-2 checks">
+            <legend>Режим работы</legend>
+            <label class="check"><input type="radio" name="mode" value="normal" checked> Нормальный</label>
+            <label class="check"><input type="radio" name="mode" value="debug"> Отладка</label>
+            <label class="check"><input type="radio" name="mode" value="test"> Тест</label>
+          </fieldset>
+          <div class="field span-2"><label for="comment">Комментарий</label>
+            <textarea class="control" id="comment" name="comment" rows="3" maxlength="300" placeholder="Примечание к настройкам"></textarea></div>
+        </div>
+        <label class="check"><input type="checkbox" name="logging" checked> Включить журналирование</label>
+      </fieldset>
+      <div class="actions">
+        <button class="btn" type="submit">Применить настройки</button>
+        <p class="form-status" role="status"></p>
+      </div>
+    </form>
+  </section>
+
+  <section id="telemetry">
+    <h2>Телеметрия</h2>
+    <p>Пример журнала телеметрии. Строка со статусом «Тревога» выделена цветом и полосой слева (не только цветом).</p>
+    <div class="table-tools">
+      <div class="field"><label for="tbl-telemetry-q">Поиск по таблице</label>
+        <input class="control" type="search" id="tbl-telemetry-q" data-filter-for="tbl-telemetry" placeholder="Например, Температура"></div>
+      <div class="field"><label for="tbl-telemetry-st">Статус</label>
+        <select class="control" id="tbl-telemetry-st" data-filter-status-for="tbl-telemetry">
+          <option value="">Все</option><option value="Норма">Норма</option><option value="Тревога">Тревога</option></select></div>
+    </div>
+    <table class="responsive" id="tbl-telemetry" data-sortable>
+      <caption>Телеметрия устройства</caption>
+      <thead><tr><th scope="col" aria-sort="none"><button class="sort-btn" type="button" data-type="text">Время</button></th><th scope="col" aria-sort="none"><button class="sort-btn" type="button" data-type="text">Параметр</button></th><th scope="col" class="num" aria-sort="none"><button class="sort-btn" type="button" data-type="num">Значение</button></th><th scope="col">Единица</th><th scope="col" aria-sort="none"><button class="sort-btn" type="button" data-type="text">Статус</button></th></tr></thead>
+      <tbody>
+        <tr><td data-label="Время">10:00:01</td><td data-label="Параметр">Температура</td><td data-label="Значение" class="num" data-sort="45.2">45,2</td><td data-label="Единица">°C</td><td data-label="Статус"><span class="status status-ok">Норма</span></td></tr>
+        <tr><td data-label="Время">10:00:02</td><td data-label="Параметр">Давление</td><td data-label="Значение" class="num" data-sort="101.3">101,3</td><td data-label="Единица">кПа</td><td data-label="Статус"><span class="status status-ok">Норма</span></td></tr>
+        <tr><td data-label="Время">10:00:03</td><td data-label="Параметр">Напряжение</td><td data-label="Значение" class="num" data-sort="3.28">3,28</td><td data-label="Единица">В</td><td data-label="Статус"><span class="status status-ok">Норма</span></td></tr>
+        <tr class="row-alarm"><td data-label="Время">10:00:04</td><td data-label="Параметр">Температура</td><td data-label="Значение" class="num" data-sort="87.5">87,5</td><td data-label="Единица">°C</td><td data-label="Статус"><span class="status status-error">Тревога</span></td></tr>
+        <tr><td data-label="Время">10:00:05</td><td data-label="Параметр">Вибрация</td><td data-label="Значение" class="num" data-sort="0.02">0,02</td><td data-label="Единица">g</td><td data-label="Статус"><span class="status status-ok">Норма</span></td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row" colspan="4">Показано записей</th><td data-count="tbl-telemetry">5</td></tr></tfoot>
+    </table>
+    <figure>
+      <img class="hero" src="assets/figma-mockup-desktop.png" alt="Макет страницы с формой настроек и таблицей телеметрии в Figma" width="1280" height="1208" loading="lazy">
+      <figcaption>Макет панели в Figma (десктопная версия)</figcaption>
+    </figure>
+  </section>
+
+  <section id="arch-feedback">
+    <h2>Обратная связь по архитектуре</h2>
+    <form action="#" method="post" data-demo>
+      <fieldset>
+        <legend>Замечание к архитектуре</legend>
+        <div class="form-grid">
+          <div class="field"><label for="fb-comp">Компонент</label>
+            <select class="control" id="fb-comp" name="component">
+              <option>Web-интерфейс</option><option>API-шлюз</option><option>База данных</option><option>Мониторинг</option></select></div>
+          <fieldset class="checks">
+            <legend>Важность</legend>
+            <label class="check"><input type="radio" name="severity" value="low" checked> Низкая</label>
+            <label class="check"><input type="radio" name="severity" value="mid"> Средняя</label>
+            <label class="check"><input type="radio" name="severity" value="high"> Высокая</label>
+          </fieldset>
+          <div class="field span-2"><label class="req" for="fb-remark">Замечание</label>
+            <textarea class="control" id="fb-remark" name="remark" rows="3" minlength="10" maxlength="400" required></textarea>
+            <p class="error">Опишите замечание (не короче 10 символов).</p></div>
+        </div>
+        <label class="check"><input type="checkbox" name="agree" required> Подтверждаю, что замечание сформулировано корректно</label>
+      </fieldset>
+      <div class="actions"><button class="btn" type="submit">Отправить замечание</button><button class="btn btn-secondary" type="reset">Очистить</button><p class="form-status" role="status"></p></div>
+    </form>
+  </section>
+
+  <section id="roadmap">
+    <h2>Направления развития</h2>
+    <ul class="cards narrow">
+      <li class="card"><h3>Наблюдаемость</h3><p>Восстановить мониторинг и настроить оповещения.</p></li>
+      <li class="card"><h3>Надёжность</h3><p>Устранить предупреждение базы данных, добавить резервирование.</p></li>
+      <li class="card"><h3>Автоматизация</h3><p>Проверки кода и сборка при каждом изменении.</p></li>
+      <li class="card"><h3>Доступность</h3><p>Контрастные интерфейсы и проверка на разных устройствах.</p></li>
+    </ul>
+  </section>
+
+</main>
+
+<aside class="side-right keep-mobile" id="security">
+  <h2>Безопасность</h2>
+  <p>Интерфейсы сложных систем должны быть <span class="important">контрастными и читаемыми</span>: оператор не должен ошибиться из-за плохой вёрстки.</p>
+</aside>
+
+<footer><p>&copy; 2026 Иван Попков, группа ПИЖ-б-о-26-2</p></footer>
+<script src="js/forms.js" defer></script>
+<script src="js/tables.js" defer></script>
+<script src="js/motion.js" defer></script>
+<script src="js/telemetry.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- index.html — Лабораторная работа №7: декоративные эффекты CSS -->
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Главная — Личный сайт студента</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <a id="logo" href="index.html" title="На главную">ИП</a>
+  <h1>Личный сайт Ивана Попкова</h1>
+  <p>Студент группы <strong>ПИЖ-б-о-26-2</strong></p>
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Открыть или закрыть меню">
+  <label for="nav-toggle" class="burger"><span class="burger-icon" aria-hidden="true"></span>Меню</label>
+  <nav aria-label="Навигация по сайту">
+    <ul>
+      <li><a href="index.html" aria-current="page">Главная</a></li>
+      <li><a href="about.html">Обо мне</a></li>
+      <li><a href="friends.html">Друзья</a></li>
+      <li><a href="hobbies.html">Увлечения</a></li>
+      <li><a href="group.html">Группа</a></li>
+      <li><a href="sps.html">СПС</a></li>
+    </ul>
+  </nav>
+</header>
+
+<aside class="side-left" aria-label="Содержание страницы">
+  <h2>На странице</h2>
+  <ul>
+    <li><a href="#welcome">Добро пожаловать</a></li>
+    <li><a href="#group-info">Учебная группа</a></li>
+    <li><a href="#features">Что есть на сайте</a></li>
+    <li><a href="#subscribe">Подписка на новости</a></li>
+    <li><a href="#contacts">Обратная связь</a></li>
+  </ul>
+</aside>
+
+<main>
+  <div class="ticker" role="group" aria-label="Темы лабораторной работы 7">
+    <div class="ticker-track">
+      <ul class="ticker-group"><li>Тени</li><li>Градиенты</li><li>Переходы</li><li>Трансформации</li><li>Анимации</li><li>Псевдоклассы и псевдоэлементы</li></ul>
+      <ul class="ticker-group" aria-hidden="true"><li>Тени</li><li>Градиенты</li><li>Переходы</li><li>Трансформации</li><li>Анимации</li><li>Псевдоклассы и псевдоэлементы</li></ul>
+    </div>
+  </div>
+  <section id="welcome">
+    <h2>Добро пожаловать!</h2>
+    <figure>
+      <img class="hero" src="images/logo.svg" alt="Логотип личного сайта Ивана Попкова и название учебной группы" width="700" height="220">
+      <figcaption>Логотип моего сайта</figcaption>
+    </figure>
+    <p>Здравствуйте, меня зовут <strong>Попков Иван</strong>, и это мой первый учебный сайт. Здесь вы найдёте рассказ обо мне, моих <em>хобби</em>, друзьях и группе.</p>
+    <p><a href="about.html#skills">Перейти к моим навыкам</a> или посмотреть <a href="https://github.com/ivan3241" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+  </section>
+
+  <section id="group-info">
+    <h2>Учебная группа</h2>
+    <p>Номер группы: <span class="highlight">ПИЖ-б-о-26-2</span>.</p>
+  </section>
+
+  <section id="features">
+    <h2>Что есть на сайте</h2>
+    <ul class="row">
+      <li class="card"><a href="about.html">Информация обо мне и таблица навыков</a></li>
+      <li class="card"><a href="friends.html">Рассказ о друзьях и их контакты</a></li>
+      <li class="card"><a href="hobbies.html">Мои увлечения и их оценка</a></li>
+      <li class="card"><a href="group.html">Группа: студенты, расписание, регистрация</a></li>
+      <li class="card"><a href="sps.html">Сложные программные системы: реестры, матрица интерфейсов, телеметрия</a></li>
+    </ul>
+  </section>
+
+  <section id="subscribe">
+    <h2>Подписка на новости</h2>
+    <p>Оставьте адрес электронной почты, чтобы получать новости сайта.</p>
+    <form class="inline-form" action="#" method="post" data-demo>
+      <div class="field">
+        <label class="req" for="sub-email">Электронная почта</label>
+        <input class="control" type="email" id="sub-email" name="email" placeholder="name@example.com" autocomplete="email" required>
+        <p class="hint">Только новости сайта, без рассылки рекламы.</p>
+        <p class="error">Введите корректный адрес, например name@example.com</p>
+      </div>
+      <button class="btn" type="submit">Подписаться</button>
+      <p class="form-status span-2" role="status"></p>
+    </form>
+  </section>
+
+  <section id="contacts">
+    <h2>Контакты: обратная связь</h2>
+    <form action="#" method="post" data-demo>
+      <fieldset>
+        <legend>Ваше сообщение</legend>
+        <div class="form-grid">
+          <div class="field">
+            <label class="req" for="fb-name">Имя</label>
+            <input class="control" type="text" id="fb-name" name="name" minlength="2" maxlength="60" pattern="[A-Za-zА-Яа-яЁё\s\-]{2,60}" placeholder="Иван" autocomplete="name" required>
+            <p class="hint">От 2 до 60 букв.</p>
+            <p class="error">Только буквы, пробел и дефис (от 2 символов).</p>
+          </div>
+          <div class="field">
+            <label class="req" for="fb-email">Электронная почта</label>
+            <input class="control" type="email" id="fb-email" name="email" placeholder="name@example.com" autocomplete="email" required>
+            <p class="hint">Для ответа на сообщение.</p>
+            <p class="error">Введите корректный адрес электронной почты.</p>
+          </div>
+          <div class="field span-2">
+            <label class="req" for="fb-subject">Тема</label>
+            <input class="control" type="text" id="fb-subject" name="subject" minlength="3" maxlength="100" placeholder="О чём вы хотите написать" required>
+            <p class="hint">От 3 до 100 символов.</p>
+            <p class="error">Укажите тему (не короче 3 символов).</p>
+          </div>
+          <div class="field span-2">
+            <label class="req" for="fb-message">Сообщение</label>
+            <textarea class="control" id="fb-message" name="message" rows="4" minlength="10" maxlength="500" data-counter="fb-count" placeholder="Введите сообщение..." required></textarea>
+            <p class="hint">Введено <span id="fb-count">0</span> из 500 символов (минимум 10).</p>
+            <p class="error">Сообщение должно быть не короче 10 символов.</p>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" name="agree" required> Согласен на обработку персональных данных</label>
+      </fieldset>
+      <div class="actions">
+        <button class="btn" type="submit">Отправить</button>
+        <button class="btn btn-secondary" type="reset">Очистить</button>
+        <p class="form-status" role="status"></p>
+      </div>
+    </form>
+  </section>
+
+</main>
+
+<aside class="side-right">
+  <h2>Полезная ссылка</h2>
+  <p>Для изучения веб-разработки можно использовать <a href="https://developer.mozilla.org/ru/docs/Web/HTML" target="_blank" rel="noopener noreferrer">документацию по HTML на MDN</a>.</p>
+</aside>
+
+<footer><p>&copy; 2026 Иван Попков, группа ПИЖ-б-о-26-2</p></footer>
+<script src="js/forms.js" defer></script>
+<script src="js/tables.js" defer></script>
+<script src="js/motion.js" defer></script>
+</body>
+</html>
