@@ -1,0 +1,257 @@
+/* Переменные и базовые стили */
+:root {
+  --gap: 1rem;
+  --ink: #17283e;
+  --muted: #42586c;
+  --accent: #19566a;
+  --surface: #fff;
+  --edge: #cedce8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 1rem/1.5 system-ui, sans-serif;
+  color: var(--ink);
+  background: #edf3f7;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.45rem, 3vw, 2.25rem);
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+a {
+  color: #155073;
+}
+
+a:focus-visible {
+  outline: 2px solid #006488;
+  outline-offset: 3px;
+}
+
+.frame {
+  width: min(calc(100% - 2rem), 75rem);
+  margin: 1rem auto;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.6rem;
+  overflow-wrap: anywhere;
+  background: var(--surface);
+}
+
+.panel--header {
+  color: white;
+  background: #173a53;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.55rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  color: #155444;
+  background: #d9f1ea;
+}
+
+.status--warning {
+  color: #753b00;
+  background: #ffebcf;
+}
+
+.value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+
+.entry-list {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+.footer {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Именованные линии и десять областей каркаса */
+.console {
+  display: grid;
+  grid-template-columns:
+    [rail-start] minmax(160px, 1fr)
+    [main-start] minmax(0, 2fr)
+    [side-start] minmax(160px, 1fr)
+    [frame-end];
+  grid-template-rows:
+    [head-start] auto
+    [data-start] auto
+    [systems-start] auto
+    [links-start] auto
+    [history-start] auto
+    [footer-start] auto
+    [frame-bottom];
+  grid-template-areas:
+    "header    header     header"
+    "menu      telemetry  orbit"
+    "menu      systems    power"
+    "menu      systems    thermal"
+    "history   history    comms"
+    "footer    footer     footer";
+  gap: var(--gap);
+}
+
+.console__header { grid-area: header; }
+.console__menu { grid-area: menu; }
+.console__telemetry { grid-area: telemetry; }
+.console__orbit { grid-area: orbit; }
+.console__systems { grid-area: systems; }
+.console__power { grid-area: power; }
+.console__thermal { grid-area: thermal; }
+.console__history { grid-area: history; }
+.console__comms { grid-area: comms; }
+.console__footer { grid-area: footer; }
+
+.console__menu {
+  align-self: start;
+}
+
+.console__menu .nav {
+  flex-direction: column;
+}
+
+.console__telemetry {
+  grid-column: main-start / side-start;
+  grid-row: data-start / systems-start;
+}
+
+/* Неинтерактивные виджеты допускают плотную визуальную упаковку. */
+.console__widgets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.console__widget--wide {
+  grid-column: span 2;
+}
+
+.console__facts {
+  display: grid;
+  grid-template-columns: minmax(min-content, max-content) minmax(0, 1fr);
+  gap: 0.25rem 0.6rem;
+  width: 100%;
+  margin: 0;
+}
+
+.console__facts dd {
+  margin: 0;
+}
+
+/* Два одинаковых набора карточек для сравнения auto-fit и auto-fill. */
+.console__compare {
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.console__tracks {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.35rem;
+  border: 1px dashed var(--edge);
+}
+
+.console__tracks--fill {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
+}
+
+.console__tracks--fit {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+}
+
+.console__tracks .panel {
+  padding: 0.35rem 0.6rem;
+}
+
+@media (max-width: 62rem) {
+  .console {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-template-areas:
+      "header header"
+      "menu menu"
+      "telemetry orbit"
+      "systems systems"
+      "power thermal"
+      "history comms"
+      "footer footer";
+  }
+
+  .console__telemetry {
+    grid-area: telemetry;
+  }
+
+  .console__menu .nav {
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 38rem) {
+  .console {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "header" "menu" "telemetry" "orbit" "systems"
+      "power" "thermal" "history" "comms" "footer";
+  }
+}
+
+@media (max-width: 30rem) {
+  .console__widgets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 22rem) {
+  .console__widgets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .console__widget--wide {
+    grid-column: span 1;
+  }
+}

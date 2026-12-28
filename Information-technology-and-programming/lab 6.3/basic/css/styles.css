@@ -1,0 +1,183 @@
+/* Переменные и базовые стили */
+:root {
+  --gap: 1rem;
+  --ink: #17283e;
+  --muted: #42586c;
+  --accent: #19566a;
+  --surface: #fff;
+  --edge: #cedce8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 1rem/1.5 system-ui, sans-serif;
+  color: var(--ink);
+  background: #edf3f7;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.45rem, 3vw, 2.25rem);
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+a {
+  color: #155073;
+}
+
+a:focus-visible {
+  outline: 2px solid #006488;
+  outline-offset: 3px;
+}
+
+.frame {
+  width: min(calc(100% - 2rem), 75rem);
+  margin: 1rem auto;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.6rem;
+  overflow-wrap: anywhere;
+  background: var(--surface);
+}
+
+.panel--header {
+  color: white;
+  background: #173a53;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.55rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  color: #155444;
+  background: #d9f1ea;
+}
+
+.status--warning {
+  color: #753b00;
+  background: #ffebcf;
+}
+
+.value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+
+.entry-list {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+.footer {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Явная сетка датчиков */
+.dashboard {
+  display: grid;
+  gap: var(--gap);
+}
+
+.dashboard__sensors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(8.5rem, auto));
+  grid-template-areas:
+    "temperature . ."
+    ". . .";
+  gap: var(--gap);
+}
+
+.sensor--temperature {
+  grid-area: temperature;
+}
+
+.sensor--humidity {
+  grid-column: 2 / span 1;
+  grid-row: 1 / 2;
+}
+
+.sensor--pressure {
+  grid-column: 3 / 4;
+  grid-row: 1 / 2;
+}
+
+.sensor--voltage {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+}
+
+.sensor--vibration {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+}
+
+.sensor--signal {
+  grid-column: 3 / 4;
+  grid-row: 2 / 3;
+}
+
+/* Flexbox выравнивает показание и статус внутри карточки. */
+.sensor__reading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  width: 100%;
+  margin-top: auto;
+}
+
+@media (max-width: 44rem) {
+  .dashboard__sensors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(8rem, auto));
+    grid-template-areas: none;
+  }
+
+  .dashboard__sensors > .sensor {
+    grid-area: auto;
+  }
+}
+
+@media (max-width: 27rem) {
+  .dashboard__sensors {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(6, minmax(7rem, auto));
+  }
+}

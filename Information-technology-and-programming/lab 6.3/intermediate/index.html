@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Медицинская карта</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="frame record">
+  <header class="panel panel--header record__header"><h1>Медицинская карта</h1><p>Учебная запись МК-011</p></header>
+  <aside class="panel record__menu">
+    <h2>Разделы</h2>
+    <nav class="nav" aria-label="Разделы карты"><a href="#visits">Приёмы</a><a href="#labs">Анализы</a><a href="#plan">Назначения</a></nav>
+  </aside>
+  <section class="panel record__profile">
+    <h2>Сводка записи</h2>
+    <p>Последнее обновление <time datetime="2026-11-18">18 ноября 2026 г.</time></p>
+    <div class="record__tags"><span class="status">Учебные данные</span><span class="status">МК-011</span></div>
+  </section>
+  <section class="panel record__visits" id="visits">
+    <h2>История приёмов</h2>
+    <div class="record__cards">
+      <article class="panel"><h3>5 ноября</h3><p>Первичный приём и оформление карты.</p></article>
+      <article class="panel"><h3>18 ноября</h3><p>Повторный приём и сверка записей.</p></article>
+    </div>
+  </section>
+  <section class="panel record__labs" id="labs">
+    <h2>Анализы</h2>
+    <div class="record__cards record__cards--dense">
+      <article class="panel record__card--wide"><h3>Общий анализ крови</h3><p>Лабораторный отчёт прикреплён.</p></article>
+      <article class="panel record__card--wide"><h3>Биохимический профиль</h3><p>Результаты внесены в карту.</p></article>
+      <article class="panel"><h3>Образец</h3><span class="status">Принят</span></article>
+      <article class="panel"><h3>Обработка</h3><span class="status">Завершена</span></article>
+    </div>
+  </section>
+  <section class="panel record__plan" id="plan">
+    <h2>Назначения</h2>
+    <ul class="entry-list"><li>Учебная запись о контрольном приёме.</li><li>Сверка результатов в карте.</li></ul>
+  </section>
+  <footer class="panel footer record__footer">Демонстрационная карта без данных реального пациента</footer>
+</main>
+</body>
+</html>

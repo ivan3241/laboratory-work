@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мониторинг космического аппарата</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="frame console">
+  <header class="panel panel--header console__header"><h1>Мониторинг космического аппарата</h1><p>Аппарат К-11 · учебный сеанс</p></header>
+  <aside class="panel console__menu">
+    <h2>Разделы</h2>
+    <nav class="nav" aria-label="Разделы панели">
+      <a href="#telemetry">Телеметрия</a><a href="#systems">Подсистемы</a><a href="#history">История</a>
+    </nav>
+  </aside>
+  <section class="panel console__telemetry" id="telemetry">
+    <h2>Телеметрия</h2>
+    <dl class="console__facts"><dt>Эпоха</dt><dd>08:21 UTC</dd><dt>Пакеты</dt><dd>128 принятых</dd><dt>Шина питания</dt><dd>28 В</dd></dl>
+  </section>
+  <section class="panel console__orbit"><h2>Орбита</h2><p class="value">510 км</p><p>Период 95 мин</p></section>
+  <section class="panel console__systems" id="systems">
+    <h2>Подсистемы</h2>
+    <div class="console__widgets">
+      <article class="panel console__widget--wide"><h3>Бортовой компьютер</h3><span class="status">Активен</span></article>
+      <article class="panel console__widget--wide"><h3>Система ориентации</h3><span class="status">Стабильна</span></article>
+      <article class="panel"><h3>Антенна</h3><span class="status">Готова</span></article>
+      <article class="panel"><h3>Память</h3><p>63 %</p></article>
+    </div>
+  </section>
+  <section class="panel console__power"><h2>Питание</h2><p class="value">24 %</p><span class="status status--warning">Ниже порога 25 %</span></section>
+  <section class="panel console__thermal"><h2>Температура</h2><p class="value">18 °C</p><span class="status">Штатно</span></section>
+  <section class="panel console__history" id="history">
+    <h2>История</h2>
+    <ul class="entry-list"><li>08:12 — начат сеанс связи.</li><li>08:16 — получен пакет телеметрии.</li><li>08:21 — зафиксирован низкий заряд.</li></ul>
+    <div class="console__compare">
+      <h3>Каналы в сетке auto-fill</h3>
+      <div class="console__tracks console__tracks--fill"><div class="panel">Основной</div><div class="panel">Резервный</div></div>
+      <h3>Каналы в сетке auto-fit</h3>
+      <div class="console__tracks console__tracks--fit"><div class="panel">Основной</div><div class="panel">Резервный</div></div>
+    </div>
+  </section>
+  <section class="panel console__comms"><h2>Связь</h2><p class="value">−67 дБм</p><span class="status">Канал доступен</span></section>
+  <footer class="panel footer console__footer">Учебные данные · вариант 11</footer>
+</main>
+</body>
+</html>
