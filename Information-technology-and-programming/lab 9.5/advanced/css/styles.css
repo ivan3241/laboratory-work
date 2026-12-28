@@ -1,0 +1,156 @@
+/* Базовые стили и каркас */
+:root {
+  --ink: #17283e;
+  --muted: #435b72;
+  --accent: #18536d;
+  --edge: #cedae6;
+  --surface: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 1rem/1.5 system-ui, sans-serif;
+  color: var(--ink);
+  background: #edf3f7;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 3vw, 2.35rem);
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+.frame {
+  width: min(calc(100% - 2rem), 68rem);
+  margin-inline: auto;
+}
+
+.page-header {
+  padding: 1.5rem 0;
+  color: white;
+  background: #173a53;
+}
+
+.dashboard {
+  display: grid;
+  gap: 1rem;
+  padding-block: 1rem 2rem;
+}
+
+.panel {
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+/* Таблицы, показатели и элементы управления */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.65rem;
+  margin: 0;
+}
+
+.metrics div {
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.4rem;
+  overflow-wrap: anywhere;
+  background: #eef5fa;
+}
+
+.metrics dt {
+  color: var(--muted);
+}
+
+.metrics dd {
+  margin: 0;
+  font-weight: 650;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.55rem;
+  border-bottom: 1px solid var(--edge);
+  text-align: left;
+}
+
+th {
+  background: #eef5fa;
+}
+
+select,
+input,
+textarea,
+button {
+  max-width: 100%;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #6d849a;
+  border-radius: 0.35rem;
+  font: inherit;
+}
+
+select,
+input {
+  justify-self: start;
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  font-family: ui-monospace, monospace;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+button {
+  color: white;
+  background: var(--accent);
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid #00668e;
+  outline-offset: 3px;
+}
+
+.validation {
+  color: #155444;
+}
+
+.validation--error {
+  color: #89291c;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

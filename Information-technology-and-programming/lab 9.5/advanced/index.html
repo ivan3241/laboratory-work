@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мониторинг космического аппарата К-11</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="frame">
+      <h1>Мониторинг космического аппарата К-11</h1>
+      <p>Учебная телеметрия подсистем</p>
+    </div>
+  </header>
+  <main class="frame dashboard">
+    <section class="panel">
+      <h2>Исходные данные</h2>
+      <label for="scenario">Набор записей</label>
+      <select id="scenario">
+        <option value="standard">Основной</option>
+        <option value="single">Одна запись</option>
+        <option value="empty">Пустой массив</option>
+        <option value="invalid">Неверная запись</option>
+        <option value="imported" disabled>Импорт CSV</option>
+      </select>
+      <p id="validation" class="validation" role="status"></p>
+      <dl id="metrics" class="metrics"></dl>
+    </section>
+
+    <section class="panel">
+      <h2>Журнал телеметрии</h2>
+      <p>Записи отсортированы по важности и времени. При совпадении обоих ключей сохраняется исходный порядок.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">ID</th><th scope="col">Подсистема</th><th scope="col">Уровень</th><th scope="col">Время</th><th scope="col">Мощность, Вт</th></tr>
+          </thead>
+          <tbody id="events"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Группировка по подсистемам и уровням</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Подсистема</th><th scope="col">Уровень</th><th scope="col">Записей</th><th scope="col">Сумма значений, Вт</th></tr>
+          </thead>
+          <tbody id="groups"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Сортировка и поиск</h2>
+      <label for="cutoff">Искать первую ошибку электропитания строго после</label>
+      <input id="cutoff" type="time" value="08:15" required>
+      <dl id="results" class="metrics"></dl>
+    </section>
+
+    <section class="panel">
+      <h2>Короткозамыкание</h2>
+      <p id="short-circuit"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Обмен CSV</h2>
+      <label for="csv">Записи CSV с заголовком</label>
+      <textarea id="csv" rows="8" spellcheck="false"></textarea>
+      <div class="actions">
+        <button type="button" id="export">Экспортировать</button>
+        <button type="button" id="import">Импортировать</button>
+      </div>
+      <p id="csv-status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
