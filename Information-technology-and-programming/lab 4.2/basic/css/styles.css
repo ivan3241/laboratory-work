@@ -1,0 +1,60 @@
+/* Сброс и базовая типографика */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  color: #17283e;
+  background: #edf2f7;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 1.3rem;
+}
+
+header {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: white;
+  background: #173653;
+}
+
+#main-title {
+  margin-bottom: 0.4rem;
+  font-size: 2rem;
+}
+
+main,
+footer {
+  width: min(94%, 58rem);
+  margin: 1.25rem auto;
+}
+
+.panel {
+  margin-bottom: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.6rem;
+  background: white;
+}
+
+.panel-title {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.status {
+  color: rgb(25, 100, 65);
+}
+
+.note {
+  color: #46576a;
+}

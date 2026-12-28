@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мониторинг космического аппарата</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Локальное правило страницы демонстрирует внутренний CSS. */
+    .note {
+      color: #216247;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="main-title">Мониторинг космического аппарата</h1>
+    <nav aria-label="Разделы панели">
+      <a href="#telemetry">Телеметрия</a>
+      <a href="#systems">Подсистемы</a>
+      <a href="#power">Питание</a>
+    </nav>
+  </header>
+  <main>
+
+    <section class="panel" id="telemetry">
+      <h2 class="panel-title">Телеметрия и орбита</h2>
+      <p class="intro">Учебный сеанс мониторинга низкоорбитального аппарата. Параметры приведены для одного витка.</p>
+      <ul class="readings">
+        <li class="status">Канал телеметрии работает штатно.</li>
+        <li>Высота орбиты — 510 км.</li>
+        <li>Наклонение — 51,6°.</li>
+        <li>Расчётный период обращения — 95 минут.</li>
+      </ul>
+    </section>
+    <section class="panel" id="systems">
+      <h2 class="panel-title">Подсистемы</h2>
+      <p>
+        <label for="system-filter">Поиск по названию</label><br>
+        <input id="system-filter" type="text" aria-controls="system-rows" autocomplete="off">
+      </p>
+      <table>
+        <thead>
+          <tr><th scope="col">Подсистема</th><th scope="col">Состояние</th></tr>
+        </thead>
+        <tbody id="system-rows">
+          <tr><th scope="row">Связь</th><td>Штатно</td></tr>
+          <tr><th scope="row">Терморегулирование</th><td>Штатно</td></tr>
+          <tr><th scope="row">Электропитание</th><td>Требует внимания</td></tr>
+        </tbody>
+      </table>
+      <p data-empty hidden role="status">Подсистемы не найдены.</p>
+    </section>
+    <section class="panel" id="power">
+      <h2 class="panel-title">Электропитание</h2>
+      <ul class="readings">
+        <li class="status" id="battery-status">Заряд батареи — 24 %. Порог предупреждения — 25 %.</li>
+        <li>Напряжение бортовой шины — 28 В.</li>
+        <li>Выходная мощность солнечных панелей — 420 Вт.</li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <p class="note"><span style="text-decoration: underline;">Учебные данные</span> · вариант 11</p>
+  </footer>
+  <script>
+    // Поиск по первому столбцу таблицы.
+    const filter = document.querySelector('#system-filter');
+    const rows = document.querySelectorAll('#system-rows tr');
+    const empty = document.querySelector('[data-empty]');
+
+    filter.addEventListener('input', () => {
+      const query = filter.value.trim().toLocaleLowerCase('ru');
+      let matches = 0;
+      for (const row of rows) {
+        const name = row.cells[0].textContent.toLocaleLowerCase('ru');
+        const visible = name.includes(query);
+        row.hidden = !visible;
+        if (visible) matches += 1;
+      }
+      empty.hidden = matches > 0;
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Панель управления производственной линией</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Локальное правило страницы демонстрирует внутренний CSS. */
+    .note {
+      color: #216247;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="main-title">Панель управления производственной линией</h1>
+  </header>
+  <main>
+
+    <section class="panel">
+      <h2 class="panel-title">Этапы производства</h2>
+      <article>
+        <h3>Подготовка заготовок</h3>
+        <p>За смену подано 500 заготовок. Остановка подачи отсутствует.</p>
+      </article>
+      <article>
+        <h3>Обработка и контроль</h3>
+        <p>Обработано 500 деталей. Все детали прошли визуальный контроль.</p>
+      </article>
+    </section>
+    <section class="panel">
+      <h2 class="panel-title">Показания датчиков</h2>
+      <ul class="readings">
+        <li><span class="label">Температура</span> — 53 °C, порог 65 °C.</li>
+        <li><span class="label">Вибрация</span> — 2,1 мм/с, порог 4,0 мм/с.</li>
+        <li><span class="label">Давление</span> — 0,58 МПа, диапазон 0,50–0,65 МПа.</li>
+      </ul>
+    </section>
+    <section class="panel">
+      <h2 class="panel-title">Показатели брака</h2>
+      <p>Из 500 деталей годны 492. Забраковано 8 деталей (1,6 %).</p>
+      <p class="annotation">Доля брака укладывается в допустимый предел 2,0 %.</p>
+    </section>
+  </main>
+  <footer>
+    <p class="note"><span style="text-decoration: underline;">Учебные данные</span> · вариант 11</p>
+  </footer>
+</body>
+</html>
