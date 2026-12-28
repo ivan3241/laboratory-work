@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Опрос космического аппарата К-11</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/telemetry.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="frame">
+      <h1>Опрос космического аппарата К-11</h1>
+      <p>Асинхронная загрузка учебной телеметрии</p>
+    </div>
+  </header>
+  <main class="frame dashboard">
+    <section class="panel">
+      <h2>Параметры опроса</h2>
+      <div class="actions">
+        <label for="scenario">Сценарий</label>
+        <select id="scenario">
+          <option value="normal">Штатный сеанс</option>
+          <option value="partial">Частичные ошибки и повтор</option>
+          <option value="timeout">Таймаут орбиты</option>
+          <option value="offline">Имитация отключения сети</option>
+        </select>
+        <label><input id="cache" type="checkbox"> Использовать свежий кэш</label>
+      </div>
+      <div class="actions">
+        <button id="load" type="button">Загрузить телеметрию</button>
+        <button id="cancel" class="secondary" type="button" disabled>Отменить</button>
+        <button id="clear" class="secondary" type="button">Очистить кэш</button>
+      </div>
+      <p id="status" role="status">Готово к запуску.</p>
+    </section>
+    <section class="panel">
+      <h2>Состояние подсистем</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Подсистема</th><th scope="col">Значение</th><th scope="col">Источник</th><th scope="col">Состояние</th></tr></thead>
+          <tbody id="channels"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Эксперименты с промисами</h2>
+      <div class="actions">
+        <button id="compare" type="button">Сравнить all и allSettled</button>
+        <button id="measure" type="button">Замерить время</button>
+      </div>
+      <dl id="experiments"></dl>
+    </section>
+    <section class="panel">
+      <h2>Журнал операций</h2>
+      <ol id="journal"></ol>
+    </section>
+  </main>
+</body>
+</html>
