@@ -1,0 +1,145 @@
+/* Блочная модель и общие элементы */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 1rem/1.5 system-ui, sans-serif;
+  color: #17243a;
+  background: #edf2f7;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 0.65rem;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 1.05rem;
+}
+
+.frame {
+  width: min(calc(100% - 2rem), 100rem);
+  margin: 1.25rem auto;
+}
+
+.panel {
+  padding: 1rem;
+  border: 1px solid #d5e0ec;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.page-header {
+  padding: 1.25rem 1.5rem;
+  color: #fff;
+  background: #173653;
+}
+
+.page-header p {
+  margin-bottom: 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 0.35rem;
+  color: #153f36;
+  background: #d7f0e9;
+}
+
+.badge-warning {
+  color: #6a3505;
+  background: #ffe8c8;
+}
+
+a {
+  color: #164b79;
+}
+
+:focus-visible {
+  outline: 2px solid #0677ae;
+  outline-offset: 3px;
+}
+
+.box-sample {
+  display: block;
+  width: 160px;
+  height: 48px;
+  margin: 8px 0;
+  padding: 8px 12px;
+  border: 2px solid #517fa6;
+  background: #edf6ff;
+}
+
+/* При одинаковых width и height внешний размер здесь 188 × 68 px.
+   При border-box внешний размер составляет 160 × 48 px. */
+.box-sample-content {
+  box-sizing: content-box;
+}
+
+.page-footer {
+  color: #45596f;
+  font-size: 0.9rem;
+}
+
+/* Каркас панели и выравнивание карточек зон */
+.frame,
+.zones {
+  display: flex;
+  gap: 1rem;
+}
+
+.frame {
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+.zones {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: stretch;
+}
+
+.zone {
+  flex: 1;
+  min-width: min(100%, 12rem);
+}
+
+.zone:nth-child(odd) {
+  align-self: flex-start;
+}
+
+.zone:nth-child(even) {
+  align-self: stretch;
+}
+
+.zone label {
+  display: block;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+}
+
+.zone input {
+  accent-color: #16614e;
+}
+
+.zone:not(:has(input:checked)) .status-on,
+.zone:has(input:checked) .status-off {
+  display: none;
+}

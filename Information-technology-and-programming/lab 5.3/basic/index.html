@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Панель управления освещением</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="frame">
+    <header class="panel page-header">
+      <h1>Панель управления освещением</h1>
+      <p>Три зоны здания</p>
+    </header>
+
+    <main class="panel">
+      <h2>Зоны освещения</h2>
+      <div class="zones">
+        <section class="panel zone">
+          <h3>Вход</h3>
+          <label><input type="checkbox" checked> Свет у входа</label>
+          <span class="badge status-on">Включено</span><span class="badge status-off">Выключено</span>
+        </section>
+        <section class="panel zone">
+          <h3>Коридор</h3>
+          <label><input type="checkbox" checked> Свет в коридоре</label>
+          <span class="badge status-on">Включено</span><span class="badge status-off">Выключено</span>
+        </section>
+        <section class="panel zone">
+          <h3>Склад</h3>
+          <label><input type="checkbox"> Свет на складе</label>
+          <span class="badge status-on">Включено</span><span class="badge status-off">Выключено</span>
+        </section>
+      </div>
+    </main>
+
+    <section class="panel">
+      <h2>Проверка размеров индикатора</h2>
+      <p>Оба образца имеют заданные width 160 px и height 48 px.</p>
+      <div class="box-row">
+        <div><p class="box-sample">border-box</p><p>160 × 48 px</p></div>
+        <div><p class="box-sample box-sample-content">content-box</p><p>188 × 68 px</p></div>
+      </div>
+    </section>
+    <footer class="page-footer">Учебные данные · вариант 11</footer>
+  </div>
+</body>
+</html>

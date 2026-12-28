@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мониторинг космического аппарата</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="frame">
+    <header class="panel page-header">
+      <h1>Мониторинг космического аппарата</h1>
+      <p>Телеметрия аппарата К-11</p>
+    </header>
+
+    <div class="layout">
+      <aside class="panel sidebar">
+        <h2>Аппарат К-11</h2>
+        <nav aria-label="Разделы панели">
+          <a href="#telemetry">Телеметрия</a>
+          <a href="#systems">Подсистемы</a>
+          <a href="#history">История</a>
+          <a href="#flex-check">Расчёт Flexbox</a>
+        </nav>
+      </aside>
+      <main class="workspace">
+        <section id="history" class="panel history">
+          <h2>История событий</h2>
+          <ol>
+            <li><time>08:12</time> — установлен канал связи.</li>
+            <li><time>08:16</time> — принят пакет телеметрии.</li>
+            <li><time>08:21</time> — заряд опустился ниже порога 25 %.</li>
+          </ol>
+        </section>
+        <section id="telemetry" class="panel telemetry">
+          <h2>Телеметрия текущего витка</h2>
+          <p>Высота 510 км, период обращения 95 мин, напряжение шины 28 В.</p>
+        </section>
+        <section id="systems" class="panel systems">
+          <h2>Подсистемы</h2>
+          <div class="card-set">
+            <article class="panel metric metric-note">
+              <h3 class="ellipsis" title="Резервный канал высокоскоростной передачи научной телеметрии">Резервный канал высокоскоростной передачи научной телеметрии</h3>
+              <span class="badge">Готов к работе</span>
+            </article>
+            <article class="panel metric">
+              <h3>Терморегулирование</h3><p>Температура корпуса 18 °C.</p>
+            </article>
+            <article class="panel metric metric-quality">
+              <h3>Электропитание</h3><p>Заряд батареи 24 %.</p>
+              <span class="badge badge-warning">Ниже порога</span>
+            </article>
+          </div>
+        </section>
+        <section id="flex-check" class="panel tech">
+          <h2>Распределение ширины каналов</h2>
+          <h3>Сжатие при базах 60 % и 40 %</h3>
+          <div class="probe">
+            <div class="probe-item shrink-first"><p>Основной канал</p></div>
+            <div class="probe-item shrink-second"><p class="ellipsis" title="Резервный канал высокоскоростной передачи научной телеметрии">Резервный канал высокоскоростной передачи научной телеметрии</p></div>
+          </div>
+          <h3>Рост при базах 30 % и 20 %</h3>
+          <div class="probe">
+            <div class="probe-item grow-first"><p>Служебные данные</p></div>
+            <div class="probe-item grow-second"><p>Научные данные</p></div>
+          </div>
+        </section>
+
+    <section class="panel tech">
+      <h2>Проверка размеров индикатора</h2>
+      <p>Оба образца имеют заданные width 160 px и height 48 px.</p>
+      <div class="box-row">
+        <div><p class="box-sample">border-box</p><p>160 × 48 px</p></div>
+        <div><p class="box-sample box-sample-content">content-box</p><p>188 × 68 px</p></div>
+      </div>
+    </section>
+
+    <section class="panel tech" aria-labelledby="margin-title">
+      <h2 id="margin-title">Внешние отступы между записями</h2>
+      <p>В обычном потоке соседние отступы 16 и 12 px дают промежуток 16 px.</p>
+      <div class="margin-demo">
+        <p>Запись 1</p>
+        <p>Запись 2</p>
+      </div>
+      <p>В flex-колонке отступы сброшены, интервал 28 px задаёт gap.</p>
+      <div class="margin-demo margin-demo-flex">
+        <p>Запись 1</p>
+        <p>Запись 2</p>
+      </div>
+    </section>
+
+      </main>
+    </div>
+    <footer class="page-footer">Учебные данные · вариант 11</footer>
+  </div>
+</body>
+</html>

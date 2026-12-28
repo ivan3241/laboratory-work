@@ -1,0 +1,283 @@
+/* Блочная модель и общие элементы */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 1rem/1.5 system-ui, sans-serif;
+  color: #17243a;
+  background: #edf2f7;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 0.65rem;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 1.05rem;
+}
+
+.frame {
+  width: min(calc(100% - 2rem), 100rem);
+  margin: 1.25rem auto;
+}
+
+.panel {
+  padding: 1rem;
+  border: 1px solid #d5e0ec;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.page-header {
+  padding: 1.25rem 1.5rem;
+  color: #fff;
+  background: #173653;
+}
+
+.page-header p {
+  margin-bottom: 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 0.35rem;
+  color: #153f36;
+  background: #d7f0e9;
+}
+
+.badge-warning {
+  color: #6a3505;
+  background: #ffe8c8;
+}
+
+a {
+  color: #164b79;
+}
+
+:focus-visible {
+  outline: 2px solid #0677ae;
+  outline-offset: 3px;
+}
+
+.box-sample {
+  display: block;
+  width: 160px;
+  height: 48px;
+  margin: 8px 0;
+  padding: 8px 12px;
+  border: 2px solid #517fa6;
+  background: #edf6ff;
+}
+
+/* При одинаковых width и height внешний размер здесь 188 × 68 px.
+   При border-box внешний размер составляет 160 × 48 px. */
+.box-sample-content {
+  box-sizing: content-box;
+}
+
+.page-footer {
+  color: #45596f;
+  font-size: 0.9rem;
+}
+
+/* Вложенные flex-контейнеры */
+.frame,
+.layout,
+.workspace,
+.card-set {
+  display: flex;
+  gap: 1rem;
+}
+
+.frame,
+.workspace {
+  flex-direction: column;
+}
+
+.frame,
+.workspace,
+.layout {
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+.layout {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.sidebar {
+  flex: 0 0 14rem;
+}
+
+.sidebar a {
+  display: block;
+  margin: 0.35rem 0;
+}
+
+.workspace {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.card-set {
+  flex-flow: row wrap;
+  align-content: flex-start;
+  align-items: flex-start;
+  min-height: 15rem;
+}
+
+.metric {
+  flex: 1 1 17rem;
+  min-width: 0;
+}
+
+.metric-quality {
+  order: -1;
+  align-self: stretch;
+}
+
+.metric-note {
+  align-self: center;
+}
+
+.ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Соседние вертикальные margin схлопываются в обычном потоке.
+   Во втором примере промежуток задаётся на flex-контейнере. */
+.margin-demo {
+  padding: 0.5rem;
+  border: 1px solid #9db1cb;
+}
+
+.margin-demo p {
+  margin: 12px 0 16px;
+  background: #edf6ff;
+}
+
+.margin-demo-flex {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.margin-demo-flex p {
+  margin: 0;
+}
+
+.box-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+@media (max-width: 48rem) {
+  .layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sidebar {
+    flex: 0 0 auto;
+  }
+}
+
+/* Липкое меню и приоритет сводки внутри рабочей области */
+.sidebar {
+  position: sticky;
+  top: 1rem;
+  align-self: flex-start;
+}
+
+.history {
+  order: 2;
+}
+
+.telemetry,
+.systems {
+  order: 0;
+}
+
+.tech {
+  order: 3;
+}
+
+/* Базы в сумме составляют 100%, но зазор 16 px создаёт дефицит.
+   Во второй строке базы составляют 50%, поэтому место остаётся. */
+.probe {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 16px;
+  margin-bottom: 0.75rem;
+}
+
+.probe-item {
+  min-width: 0;
+  outline: 1px solid #9db1cb;
+  outline-offset: -1px;
+  background: #edf6ff;
+}
+
+.probe-item p {
+  margin: 0;
+  padding: 0.35rem 0.5rem;
+}
+
+.shrink-first {
+  flex: 1 1 60%;
+}
+
+.shrink-second {
+  flex: 2 2 40%;
+  align-self: center;
+}
+
+.grow-first {
+  flex: 1 1 30%;
+}
+
+.grow-second {
+  flex: 2 2 20%;
+  align-self: center;
+}
+
+@media (max-width: 68rem) {
+  .layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sidebar {
+    position: static;
+    flex: 0 0 auto;
+    align-self: stretch;
+  }
+
+  .sidebar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+}
